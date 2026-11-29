@@ -1419,7 +1419,7 @@ body:not(.sukuna-mode) #domainLoadingScreen .void-loading-line:after{background:
 /* CHARACTER ARCHIVE PROFILE PANEL */
 .character-profile-popup {
     --profile-accent: var(--cyan);
-    position: fixed; inset: 0; z-index: 2100;
+    position: fixed; inset: 0; z-index: 10050;
     display: flex; align-items: center; justify-content: center;
     padding: 20px; background: rgba(0, 2, 12, .94);
     backdrop-filter: blur(16px); opacity: 0; visibility: hidden;
@@ -2032,6 +2032,7 @@ function openCharacterProfile(card) {
         const target = Math.max(0, Math.min(100, Number(profile.stats?.[key] ?? 0)));
         const number = row.querySelector("strong");
         const bar = row.querySelector(".profile-stat-track i");
+        if (!number || !bar) return;
         row.classList.add("is-scanning");
         number.textContent = "0";
         bar.style.width = "0%";
@@ -2067,6 +2068,16 @@ videoCards.forEach(card => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openCharacterProfile(card); }
     });
 });
+
+// Capture card taps before any other card-level handler can redirect to the video.
+// This is deliberately delegated so it also works for taps on images/text inside a card.
+document.addEventListener("click", event => {
+    const card = event.target.closest?.(".anime-card[data-profile-id]");
+    if (!card || !characterProfileDatabase[card.dataset.profileId]) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openCharacterProfile(card);
+}, true);
 closeCharacterProfile.addEventListener("click", closeCharacterProfilePopup);
 closeCharacterProfileX.addEventListener("click", closeCharacterProfilePopup);
 characterProfilePopup.addEventListener("click", event => {
