@@ -1367,59 +1367,10 @@ body:not(.sukuna-mode) #domainLoadingScreen .void-loading-line:after{background:
 
 
 
-
-/* ULTIMATE PROFILE EXPERIENCE: cinematic entrance + translucent scan weather */
-.character-profile-box.profile-entering { animation: profileCinematicEnter .82s cubic-bezier(.16,1,.3,1) both; }
-@keyframes profileCinematicEnter {
-    0% { opacity: 0; transform: translateY(28px) scale(.91); filter: blur(9px) brightness(1.7); }
-    48% { opacity: 1; filter: blur(1px) brightness(1.25); }
-    72% { transform: translateY(-4px) scale(1.012); filter: blur(0) brightness(1.08); }
-    100% { opacity: 1; transform: translateY(0) scale(1); filter: none; }
-}
-.character-profile-art { box-shadow: 0 0 24px color-mix(in srgb, var(--profile-accent) 18%, transparent); }
-.character-profile-art::after {
-    content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none;
-    background: linear-gradient(110deg, transparent 0 38%, color-mix(in srgb, var(--profile-accent) 22%, transparent) 50%, transparent 62% 100%);
-    transform: translateX(-120%); opacity: .8;
-}
-.character-profile-box.profile-entering .character-profile-art::after { animation: profileScanSweep 1.15s .12s ease-out both; }
-@keyframes profileScanSweep { to { transform: translateX(120%); opacity: 0; } }
-.character-profile-box.profile-entering .character-profile-art img { animation: profilePortraitReveal .9s .08s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes profilePortraitReveal {
-    0% { opacity: 0; transform: scale(.92); filter: brightness(1.8) saturate(.55); }
-    55% { opacity: 1; filter: brightness(1.22) saturate(1.2); }
-    100% { opacity: 1; transform: scale(1); filter: saturate(1.08) contrast(1.04); }
-}
-.profile-power-scanner {
-    margin: 0 0 22px; padding: 14px 15px 13px;
-    border: 1px solid color-mix(in srgb, var(--profile-accent) 42%, transparent);
-    background: linear-gradient(135deg, color-mix(in srgb, var(--profile-accent) 9%, rgba(3,8,20,.82)), rgba(3,8,20,.55));
-    box-shadow: inset 0 0 18px color-mix(in srgb, var(--profile-accent) 7%, transparent), 0 0 18px color-mix(in srgb, var(--profile-accent) 9%, transparent);
-}
-.profile-scanner-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; color:var(--profile-accent); font:700 .69rem 'Orbitron',sans-serif; letter-spacing:1px; }
-.profile-scanner-status { font:600 .56rem 'Rajdhani',sans-serif; letter-spacing:1.1px; color:#b8c8df; }
-.profile-scanner-note { margin:5px 0 13px; color:#8295b5; font:600 .58rem 'Rajdhani',sans-serif; letter-spacing:1px; }
-.profile-stat-list { display:grid; grid-template-columns:1fr 1fr; gap:11px 16px; }
-.profile-stat-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; color:#dce8fb; font:700 .65rem 'Orbitron',sans-serif; letter-spacing:.7px; }
-.profile-stat-top strong { color:var(--profile-accent); font-size:.72rem; font-variant-numeric:tabular-nums; }
-.profile-stat-track { height:6px; overflow:hidden; border-radius:10px; background:rgba(255,255,255,.10); box-shadow:inset 0 1px 3px rgba(0,0,0,.45); }
-.profile-stat-track i { display:block; width:0; height:100%; border-radius:inherit; background:linear-gradient(90deg, color-mix(in srgb, var(--profile-accent) 55%, #fff), var(--profile-accent)); box-shadow:0 0 10px var(--profile-accent); transition:width 1.05s cubic-bezier(.16,1,.3,1); }
-.profile-stat.is-scanning .profile-stat-track i { animation: statPulse 1.15s ease-in-out infinite alternate; }
-@keyframes statPulse { from { filter:brightness(.85); } to { filter:brightness(1.35); } }
-/* Audio spectrum bars are driven by the actual playing track when Web Audio is available. */
-.audio-visualizer span { transition:height .055s linear, opacity .08s linear; will-change:height; }
-.audio-card.is-playing .audio-visualizer span { animation:none; }
-@media (max-width:650px) { .profile-stat-list { gap:10px 12px; } .profile-scanner-heading { align-items:flex-start; flex-direction:column; gap:4px; } }
-@media (prefers-reduced-motion:reduce) {
-    .character-profile-box.profile-entering, .character-profile-box.profile-entering .character-profile-art img,
-    .character-profile-box.profile-entering .character-profile-art::after { animation:none !important; }
-    .profile-stat-track i { transition:none; }
-}
-
 /* CHARACTER ARCHIVE PROFILE PANEL */
 .character-profile-popup {
     --profile-accent: var(--cyan);
-    position: fixed; inset: 0; z-index: 10050;
+    position: fixed; inset: 0; z-index: 2100;
     display: flex; align-items: center; justify-content: center;
     padding: 20px; background: rgba(0, 2, 12, .94);
     backdrop-filter: blur(16px); opacity: 0; visibility: hidden;
@@ -1526,19 +1477,6 @@ body:not(.sukuna-mode) #domainLoadingScreen .void-loading-line:after{background:
             </div>
             <p class="character-profile-summary" id="characterProfileSummary"></p>
             <div class="character-profile-abilities" id="characterProfileAbilities"></div>
-            <section class="profile-power-scanner" aria-label="Character power scanner">
-                <div class="profile-scanner-heading">
-                    <span>◈ CHARACTER POWER SCAN</span>
-                    <span class="profile-scanner-status">ANALYSIS COMPLETE</span>
-                </div>
-                <div class="profile-scanner-note">FAN ARCHIVE INDEX // 0–100 · NOT OFFICIAL CANON STATS</div>
-                <div class="profile-stat-list" id="characterProfileStats">
-                    <div class="profile-stat" data-stat="power"><div class="profile-stat-top"><span>POWER</span><strong>0</strong></div><div class="profile-stat-track"><i></i></div></div>
-                    <div class="profile-stat" data-stat="speed"><div class="profile-stat-top"><span>SPEED</span><strong>0</strong></div><div class="profile-stat-track"><i></i></div></div>
-                    <div class="profile-stat" data-stat="skill"><div class="profile-stat-top"><span>SKILL</span><strong>0</strong></div><div class="profile-stat-track"><i></i></div></div>
-                    <div class="profile-stat" data-stat="strategy"><div class="profile-stat-top"><span>STRATEGY</span><strong>0</strong></div><div class="profile-stat-track"><i></i></div></div>
-                </div>
-            </section>
             <div class="character-profile-actions">
                 <button class="character-profile-watch" id="watchCharacterClip" type="button">▶ WATCH CLIP</button>
                 <button class="character-profile-close" id="closeCharacterProfile" type="button">CLOSE PROFILE</button>
@@ -1984,19 +1922,19 @@ let selectedProfileCard = null;
 const characterProfileDatabase = {
     eren: {
         name: "EREN YEAGER", anime: "ATTACK ON TITAN", birthday: "March 30",
-        alias: "The Attack Titan", accent: "#00f5ff", stats: { power: 92, speed: 85, skill: 89, strategy: 86 },
+        alias: "The Attack Titan", accent: "#00f5ff",
         summary: "Eren Yeager grows up in Shiganshina, a district protected by enormous Walls that keep humanity separated from the Titans. After a devastating event changes his life, he joins the military and eventually becomes part of the Scout Regiment, driven by an intense desire to see the world beyond the Walls and claim the freedom he believes has been denied to humanity. As the story unfolds, Eren learns that the conflict is far more complicated than he first understood. His connection to the Titans places him at the centre of discoveries about the history of his world, the people beyond the island, and the meaning of freedom itself. Eren is determined, stubborn and fiercely protective of the people he cares about, but his certainty can also make him difficult to understand. His character changes dramatically as he gains new knowledge and faces choices with consequences far beyond his own life. His journey is one of the central forces driving Attack on Titan, exploring how ideals, fear, loyalty and the pursuit of freedom can shape a person.",
         abilities: "ABILITIES // Titan shifting • Attack Titan • Founding Titan • War Hammer Titan"
     },
     jinwoo: {
         name: "SUNG JINWOO", anime: "SOLO LEVELING", birthday: "March 8",
-        alias: "The Shadow Monarch", accent: "#a855f7", stats: { power: 99, speed: 97, skill: 96, strategy: 94 },
+        alias: "The Shadow Monarch", accent: "#a855f7",
         summary: "Sung Jinwoo begins his story as an E-rank hunter, widely regarded as the weakest hunter in a world where dangerous Gates connect human society to monster-filled dungeons. Despite his low ranking, he continues taking on missions because he wants to support his family and help pay for his mother's care. After a life-changing dungeon incident, Jinwoo becomes the only person able to see a mysterious System that gives him quests, challenges and the ability to grow stronger. Unlike ordinary hunters, his strength is not fixed by an awakening rank: he can train, improve his skills and develop new abilities over time. Jinwoo gradually becomes more confident and strategic, learning how to use his growing powers while keeping his family and allies safe. His Shadow Monarch abilities allow him to turn defeated enemies into loyal shadow soldiers, building an increasingly powerful army. Although he often appears calm and reserved, he carries a strong sense of responsibility and does not forget the difficult days when he was powerless. His transformation from the weakest hunter into a world-changing force is the heart of Solo Leveling.",
         abilities: "ABILITIES // System level-up • Shadow extraction • Shadow army • Enhanced strength and speed"
     },
     sukuna: {
         name: "RYOMEN SUKUNA", anime: "JUJUTSU KAISEN", birthday: "Not officially revealed",
-        alias: "King of Curses", accent: "#ff35c6", stats: { power: 99, speed: 96, skill: 99, strategy: 97 },
+        alias: "King of Curses", accent: "#ff35c6",
         summary: "Ryomen Sukuna is an ancient sorcerer whose name is feared throughout the jujutsu world. Known as the King of Curses, he is remembered as an extraordinary figure from the Heian era, a time when sorcery was at its height. In the present day, Sukuna becomes connected to Yuji Itadori after Yuji consumes one of his cursed fingers. This connection places Sukuna inside Yuji, although his own will and ambitions remain completely separate. Sukuna is proud, sharp-minded and cruelly confident, treating most opponents as unworthy of his attention. He has an exceptional understanding of cursed energy and a frightening level of skill in combat, including the techniques Cleave and Dismantle. His Domain Expansion, Malevolent Shrine, is especially distinctive because it manifests without the usual enclosed barrier. Sukuna is not a conventional hero or mentor: he follows his own interests, respects strength on his own terms and rarely shows concern for the rules or feelings of others. His presence creates constant tension in Jujutsu Kaisen, and his history, power and complicated connection to Yuji make him one of the series' most important antagonistic forces.",
         abilities: "ABILITIES // Cleave • Dismantle • Reverse Cursed Technique • Malevolent Shrine"
     }
@@ -2022,32 +1960,6 @@ function openCharacterProfile(card) {
     characterProfileAlias.textContent = profile.alias;
     characterProfileSummary.textContent = profile.summary;
     characterProfileAbilities.textContent = profile.abilities;
-    const profileBox = document.getElementById("characterProfileBox");
-    profileBox.classList.remove("profile-entering");
-    void profileBox.offsetWidth;
-    profileBox.classList.add("profile-entering");
-    const statRows = [...document.querySelectorAll("#characterProfileStats .profile-stat")];
-    statRows.forEach(row => {
-        const key = row.dataset.stat;
-        const target = Math.max(0, Math.min(100, Number(profile.stats?.[key] ?? 0)));
-        const number = row.querySelector("strong");
-        const bar = row.querySelector(".profile-stat-track i");
-        if (!number || !bar) return;
-        row.classList.add("is-scanning");
-        number.textContent = "0";
-        bar.style.width = "0%";
-        requestAnimationFrame(() => { bar.style.width = target + "%"; });
-        const start = performance.now();
-        const duration = 950;
-        function countStat(now) {
-            const progress = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            number.textContent = String(Math.round(target * eased));
-            if (progress < 1) requestAnimationFrame(countStat);
-            else row.classList.remove("is-scanning");
-        }
-        requestAnimationFrame(countStat);
-    });
     characterProfilePopup.classList.add("is-open");
     characterProfilePopup.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -2068,16 +1980,6 @@ videoCards.forEach(card => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openCharacterProfile(card); }
     });
 });
-
-// Capture card taps before any other card-level handler can redirect to the video.
-// This is deliberately delegated so it also works for taps on images/text inside a card.
-document.addEventListener("click", event => {
-    const card = event.target.closest?.(".anime-card[data-profile-id]");
-    if (!card || !characterProfileDatabase[card.dataset.profileId]) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    openCharacterProfile(card);
-}, true);
 closeCharacterProfile.addEventListener("click", closeCharacterProfilePopup);
 closeCharacterProfileX.addEventListener("click", closeCharacterProfilePopup);
 characterProfilePopup.addEventListener("click", event => {
@@ -2329,76 +2231,6 @@ audioCards.forEach(card => {
     updatePlayButton(card);
     updateTimeline(card);
 });
-
-
-/* CURSED MUSIC VISUALIZER — live frequency response with graceful CSS fallback */
-(() => {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    let context = null;
-    const audioNodes = new WeakMap();
-    const animationFrames = new WeakMap();
-
-    function stopSpectrum(audio, card) {
-        const frame = animationFrames.get(audio);
-        if (frame) cancelAnimationFrame(frame);
-        animationFrames.delete(audio);
-        card.querySelectorAll('.audio-visualizer span').forEach(bar => {
-            bar.style.height = '5px';
-            bar.style.opacity = '.65';
-            bar.style.boxShadow = 'none';
-        });
-    }
-
-    function startSpectrum(audio, card) {
-        const bars = [...card.querySelectorAll('.audio-visualizer span')];
-        if (!bars.length) return;
-        try {
-            context ||= new AudioContextClass();
-            let node = audioNodes.get(audio);
-            if (!node) {
-                const source = context.createMediaElementSource(audio);
-                const analyser = context.createAnalyser();
-                analyser.fftSize = 256;
-                analyser.smoothingTimeConstant = .78;
-                source.connect(analyser);
-                analyser.connect(context.destination);
-                node = { analyser, data: new Uint8Array(analyser.frequencyBinCount) };
-                audioNodes.set(audio, node);
-            }
-            if (context.state === 'suspended') context.resume().catch(() => {});
-            stopSpectrum(audio, card);
-            const draw = () => {
-                if (audio.paused || audio.ended) { stopSpectrum(audio, card); return; }
-                node.analyser.getByteFrequencyData(node.data);
-                const step = Math.max(1, Math.floor(node.data.length / bars.length));
-                bars.forEach((bar, index) => {
-                    let sum = 0;
-                    const start = index * step;
-                    for (let j = start; j < Math.min(start + step, node.data.length); j++) sum += node.data[j];
-                    const level = sum / Math.max(1, Math.min(step, node.data.length - start)) / 255;
-                    const height = 5 + level * 28;
-                    bar.style.height = height.toFixed(1) + 'px';
-                    bar.style.opacity = String(.55 + level * .45);
-                    bar.style.boxShadow = level > .12 ? '0 0 ' + (3 + level * 10).toFixed(1) + 'px var(--audio-accent)' : 'none';
-                });
-                animationFrames.set(audio, requestAnimationFrame(draw));
-            };
-            animationFrames.set(audio, requestAnimationFrame(draw));
-        } catch (error) {
-            // Keep the original animated equalizer as a fallback if analysis is unavailable.
-            console.info('Live spectrum unavailable; using the built-in visualizer.', error);
-        }
-    }
-
-    audioCards.forEach(card => {
-        const audio = card.querySelector('audio');
-        if (!audio) return;
-        audio.addEventListener('play', () => startSpectrum(audio, card));
-        audio.addEventListener('pause', () => stopSpectrum(audio, card));
-        audio.addEventListener('ended', () => stopSpectrum(audio, card));
-    });
-})();
 
 /* CLOSE POPUP WITH ESCAPE */
 
